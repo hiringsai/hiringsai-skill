@@ -1,6 +1,6 @@
 ---
 name: hiringsai-tools
-description: Run Hirings AI's free developer and business tools over a real API or MCP instead of reimplementing them. Use when the user asks you to lint a commit message, build a UTM link, make a slug, generate a Dockerfile, check an .env file, explain a cron expression, diff JSON, dedupe a list, convert units, build a color system, make an invoice, chart a CSV, test a regex, or run any of the 20 runnable tools at hiringsai.com. No account or API key is needed.
+description: Run Hirings AI's free developer and business tools over a real API or MCP instead of reimplementing them. Use when the user asks you to lint a commit message, build a UTM link, make a slug, generate a Dockerfile, check an .env file, explain a cron expression, diff JSON, dedupe a list, convert units, build a color system, make an invoice, chart a CSV, test a regex, design a database schema, build a SQL query, draft an email template, plan a meeting across timezones, or run any of the 24 runnable tools at hiringsai.com. No account or API key is needed.
 ---
 
 # Hirings AI tools
@@ -75,6 +75,10 @@ Slugs are the current live set; re-check `?runnable=true` because the set grows.
 | survey-results-analyzer | Distributions, percentages and stats from survey CSV. |
 | inventory-reorder-calc | Reorder list with suggested quantities from stock CSV. |
 | subscription-cost-auditor | Monthly/annual burn, per-category totals, costliest items from a subscription list. |
+| database-schema-designer | PostgreSQL/MySQL/SQLite CREATE TABLE SQL, foreign keys, indexes, ER diagram and data dictionary from plain-text tables. Input: `schema`. |
+| sql-query-builder | A clean SELECT query from tables, columns, joins, filters, ordering and limits. Input: `schema`, optional `columns`, `joins`, `wheres`. |
+| email-template-builder | Subject lines, preview text and a body for outreach, follow-up, announcement, newsletter and more, in a chosen tone and length. Input: `point`. |
+| timezone-scheduler | Meeting start times that fit everyone's working hours across up to 12 zones, with daylight-saving warnings for the exact date. Input: `date`, `zones`. |
 
 Fetch `input_schema` for the exact fields before your first call to a tool; required fields are marked there.
 
