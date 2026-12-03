@@ -22,5 +22,5 @@ Type `/` in a Manus chat and pick the skill, or just ask for the task ("turn thi
 
 ## Contents
 
-- `SKILL.md` - the skill: endpoints, error codes, the verified list of 20 runnable tools, and examples.
+- `SKILL.md` - the skill: endpoints, error codes, the verified list of 24 runnable tools, and examples.
 - `LICENSE` - MIT.
