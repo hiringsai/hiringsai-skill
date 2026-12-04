@@ -1,26 +1,15 @@
-# hiringsai-tools (agent skill)
+# HiringsAI tools skill
 
-An [Agent Skills](https://agentskills.io) `SKILL.md` that teaches any compatible agent (Manus, Claude Code, Cursor, and others) how to run Hirings AI's free tools over their public REST API or MCP server, instead of approximating the results.
+An AI-agent skill for the 139 free HiringsAI tools. Every tool runs over one
+HTTP call or one MCP call - no account, no key.
 
-- Site: https://hiringsai.com
-- REST: `POST https://hiringsai.com/api/v1/tools/{slug}/run`
-- MCP: `https://hiringsai.com/mcp` (streamable HTTP, no auth)
-- Catalogue: `GET https://hiringsai.com/api/v1/tools?runnable=true`
-- API docs: https://hiringsai.com/developers/tools-api/
+- Docs and live catalogue: https://hiringsai.com/developers/tools-api/
+- REST: `GET https://hiringsai.com/api/v1/tools` (list),
+  `POST https://hiringsai.com/api/v1/tools/<slug>/run` (run)
+- MCP: `POST https://hiringsai.com/mcp` - `list_tools`, `get_tool`,
+  `run_tool`, `ai_complete` (Llama 3.1 8B text generation), and one
+  `tool_<slug>` entry per runnable tool
 
-No account, API key, or payment is needed. All tools are read-only utilities.
-
-## Install in Manus
-
-Skills tab -> **+ Add** -> **Import from GitHub** -> paste `https://github.com/hiringsai/hiringsai-skill`.
-
-Or download this repo as a zip and use **Upload a skill**.
-
-## Use
-
-Type `/` in a Manus chat and pick the skill, or just ask for the task ("turn this title into a URL slug", "is this cron expression right?") and the agent will call the matching tool and return the real result.
-
-## Contents
-
-- `SKILL.md` - the skill: endpoints, error codes, the verified list of 24 runnable tools, and examples.
-- `LICENSE` - MIT.
+SKILL.md documents every tool with its one-line purpose, the input and rate
+limits, the error codes, and tested working calls. All 139 tools were verified
+runnable against the live API when this file was last updated.
