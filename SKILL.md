@@ -66,10 +66,12 @@ client; shares the AI daily allowance.
 
 - Tools that read a URL (sitemap audits, webhook tester, metadata readers)
   fetch it from HiringsAI's servers - the URL must be publicly reachable.
-- The design tools are a workflow, not one-shots: `design-studio` (or a
-  template) returns a `design_id`; `add-text-layer` / `add-image-layer`
-  return a `layer_id`; filters and export take those ids. Designs, brand kits
-  and assets are stored on HiringsAI's servers under their ids.
+- The design tools are a workflow, not one-shots: `create-design` (with a
+  `name`; or `apply-template` / `generate-design` for a preset start) returns
+  a `design_id`; `add-text` / `add-image` return a `layer_id`; `list-layers`,
+  `reorder-layer`, `resize-design` and `export-design` take those ids. Export
+  renders SVG (no PNG in v1). Designs, brand kits and assets are stored on
+  HiringsAI's servers under their ids.
 - `list-templates` returns the slugs `apply-template` accepts (for example
   `logo-maker`, `meme-generator`, `youtube-thumbnail-maker`,
   `social-post-story-maker`); template `text` values are strings, not arrays.
@@ -248,10 +250,10 @@ curl -X POST https://hiringsai.com/mcp -H "content-type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
        "params":{"name":"ai_complete","arguments":{"prompt":"Write a haiku about JSON"}}}'
 
-# design workflow (HTTP): create, layer, filter
-curl -X POST https://hiringsai.com/api/v1/tools/design-studio/run \
-  -H "content-type: application/json" -d '{"input":{"width":800,"height":600}}'   # -> design_id
-curl -X POST https://hiringsai.com/api/v1/tools/add-text-layer/run \
+# design workflow (HTTP): create, layer, export
+curl -X POST https://hiringsai.com/api/v1/tools/create-design/run \
+  -H "content-type: application/json" -d '{"input":{"name":"my-design","width":800,"height":600}}'   # -> design_id
+curl -X POST https://hiringsai.com/api/v1/tools/add-text/run \
   -H "content-type: application/json" -d '{"input":{"design_id":"<id>","text":"Hello"}}'  # -> layer_id
 ```
 
